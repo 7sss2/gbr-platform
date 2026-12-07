@@ -1,0 +1,406 @@
+{
+ "IRWR-00104": {
+  "date": "2025-10-01",
+  "source": "irwr"
+ },
+ "IRWR-00105": {
+  "date": "2025-08-30",
+  "source": "irwr"
+ },
+ "IRWR-00119": {
+  "date": "2024-06-01",
+  "source": "irwr"
+ },
+ "IRWR-00200": {
+  "date": "2015-04-21",
+  "source": "irwr"
+ },
+ "IRWR-00212": {
+  "date": "2023-08-30",
+  "source": "irwr"
+ },
+ "IRWR-00218": {
+  "date": "2024-12-14",
+  "source": "irwr"
+ },
+ "IRWR-00222": {
+  "date": "2024-11-07",
+  "source": "irwr"
+ },
+ "IRWR-00231": {
+  "date": "2025-08-05",
+  "source": "irwr"
+ },
+ "IRWR-00264": {
+  "date": "1961-04-12",
+  "source": "irwr"
+ },
+ "IRWR-00266": {
+  "date": "1969-07-20",
+  "source": "irwr"
+ },
+ "IRWR-00282": {
+  "date": "2025-04-10",
+  "source": "irwr"
+ },
+ "IRWR-00283": {
+  "date": "2025-07-26",
+  "source": "irwr"
+ },
+ "IRWR-00284": {
+  "date": "2025-03-15",
+  "source": "irwr"
+ },
+ "IRWR-00285": {
+  "date": "2025-05-21",
+  "source": "irwr"
+ },
+ "IRWR-00286": {
+  "date": "2025-05-18",
+  "source": "irwr"
+ },
+ "IRWR-00287": {
+  "date": "2025-02-14",
+  "source": "irwr"
+ },
+ "IRWR-00288": {
+  "date": "2025-06-06",
+  "source": "irwr"
+ },
+ "IRWR-00289": {
+  "date": "2025-09-20",
+  "source": "irwr"
+ },
+ "IRWR-00290": {
+  "date": "2025-04-09",
+  "source": "irwr"
+ },
+ "IRWR-00291": {
+  "date": "2025-01-02",
+  "source": "irwr"
+ },
+ "IRWR-00292": {
+  "date": "2021-04-11",
+  "source": "irwr"
+ },
+ "IRWR-00294": {
+  "date": "2023-08-02",
+  "source": "irwr"
+ },
+ "IRWR-00295": {
+  "date": "2025-05-22",
+  "source": "irwr"
+ },
+ "IRWR-00296": {
+  "date": "2025-03-17",
+  "source": "irwr"
+ },
+ "IRWR-00297": {
+  "date": "2025-07-11",
+  "source": "irwr"
+ },
+ "IRWR-00298": {
+  "date": "2025-10-04",
+  "source": "irwr"
+ },
+ "IRWR-00299": {
+  "date": "2025-05-28",
+  "source": "irwr"
+ },
+ "IRWR-00300": {
+  "date": "2025-06-16",
+  "source": "irwr"
+ },
+ "IRWR-00301": {
+  "date": "2025-10-05",
+  "source": "irwr"
+ },
+ "IRWR-00302": {
+  "date": "2025-09-25",
+  "source": "irwr"
+ },
+ "IRWR-00304": {
+  "date": "2026-07-25",
+  "source": "irwr"
+ },
+ "IRWR-00305": {
+  "date": "2020-03-01",
+  "source": "irwr"
+ },
+ "IRWR-00308": {
+  "date": "2026-09-05",
+  "source": "irwr"
+ },
+ "IRWR-00309": {
+  "date": "2026-08-27",
+  "source": "irwr"
+ },
+ "IRWR-00312": {
+  "date": "2026-08-15",
+  "source": "irwr"
+ },
+ "IRWR-00314": {
+  "date": "2026-08-08",
+  "source": "irwr"
+ },
+ "IRWR-00319": {
+  "date": "2026-07-21",
+  "source": "irwr"
+ },
+ "IRWR-00320": {
+  "date": "2026-08-01",
+  "source": "irwr"
+ },
+ "IRWR-00329": {
+  "date": "2021-07-02",
+  "source": "irwr"
+ },
+ "IRWR-00331": {
+  "date": "2026-06-10",
+  "source": "irwr"
+ },
+ "IRWR-00344": {
+  "date": "2026-04-29",
+  "source": "irwr"
+ },
+ "IRWR-00349": {
+  "date": "2026-03-21",
+  "source": "irwr"
+ },
+ "IRWR-00350": {
+  "date": "2026-03-21",
+  "source": "irwr"
+ },
+ "IRWR-00354": {
+  "date": "2025-09-12",
+  "source": "irwr"
+ },
+ "IRWR-00358": {
+  "date": "2026-03-22",
+  "source": "irwr"
+ },
+ "IRWR-00359": {
+  "date": "2026-03-21",
+  "source": "irwr"
+ },
+ "IRWR-00360": {
+  "date": "2026-03-21",
+  "source": "irwr"
+ },
+ "IRWR-00365": {
+  "date": "2025-11-23",
+  "source": "irwr"
+ },
+ "IRWR-00374": {
+  "date": "2026-07-11",
+  "source": "irwr"
+ },
+ "IRWR-00375": {
+  "date": "2026-09-20",
+  "source": "irwr"
+ },
+ "IRWR-00379": {
+  "date": "2026-09-14",
+  "source": "irwr"
+ },
+ "IRWR-00381": {
+  "date": "1958-07-09",
+  "source": "irwr"
+ },
+ "IRWR-00002": {
+  "date": "2003-09-28",
+  "source": "external"
+ },
+ "IRWR-00003": {
+  "date": "2009-08-16",
+  "source": "external"
+ },
+ "IRWR-00004": {
+  "date": "2016-07-09",
+  "source": "external"
+ },
+ "IRWR-00036": {
+  "date": "2019-12-11",
+  "source": "external"
+ },
+ "IRWR-00067": {
+  "date": "2017-11-15",
+  "source": "external"
+ },
+ "IRWR-00134": {
+  "date": "2022-11-09",
+  "source": "external"
+ },
+ "IRWR-00135": {
+  "date": "2021-11-16",
+  "source": "external"
+ },
+ "IRWR-00136": {
+  "date": "2023-12-04",
+  "source": "external"
+ },
+ "IRWR-00156": {
+  "date": "1967-12-03",
+  "source": "external"
+ },
+ "IRWR-00157": {
+  "date": "2005-11-27",
+  "source": "external"
+ },
+ "IRWR-00160": {
+  "date": "1980-05-08",
+  "source": "external"
+ },
+ "IRWR-00170": {
+  "date": "2019-08-02",
+  "source": "external"
+ },
+ "IRWR-00188": {
+  "date": "2017-09-20",
+  "source": "external"
+ },
+ "IRWR-00202": {
+  "date": "2006-07-01",
+  "source": "external"
+ },
+ "IRWR-00209": {
+  "date": "2008-07-19",
+  "source": "external"
+ },
+ "IRWR-00223": {
+  "date": "2010-01-04",
+  "source": "external"
+ },
+ "IRWR-00224": {
+  "date": "1997-10-18",
+  "source": "external"
+ },
+ "IRWR-00226": {
+  "date": "1973-10-20",
+  "source": "external"
+ },
+ "IRWR-00227": {
+  "date": "1987-11-30",
+  "source": "external"
+ },
+ "IRWR-00228": {
+  "date": "1894-06-30",
+  "source": "external"
+ },
+ "IRWR-00229": {
+  "date": "2012-07-05",
+  "source": "external"
+ },
+ "IRWR-00230": {
+  "date": "2014-10-27",
+  "source": "external"
+ },
+ "IRWR-00233": {
+  "date": "2012-06-29",
+  "source": "external"
+ },
+ "IRWR-00236": {
+  "date": "1959-10-21",
+  "source": "external"
+ },
+ "IRWR-00237": {
+  "date": "1999-12-01",
+  "source": "external"
+ },
+ "IRWR-00241": {
+  "date": "2019-04-17",
+  "source": "external"
+ },
+ "IRWR-00242": {
+  "date": "2017-11-11",
+  "source": "external"
+ },
+ "IRWR-00243": {
+  "date": "1998-04-05",
+  "source": "external"
+ },
+ "IRWR-00248": {
+  "date": "2004-12-16",
+  "source": "external"
+ },
+ "IRWR-00250": {
+  "date": "1883-05-24",
+  "source": "external"
+ },
+ "IRWR-00269": {
+  "date": "2012-05-22",
+  "source": "external"
+ },
+ "IRWR-00270": {
+  "date": "1997-07-04",
+  "source": "external"
+ },
+ "IRWR-00271": {
+  "date": "2021-12-25",
+  "source": "external"
+ },
+ "IRWR-00321": {
+  "date": "2020-12-19",
+  "source": "external"
+ },
+ "IRWR-00337": {
+  "date": "2012-08-11",
+  "source": "external"
+ },
+ "IRWR-00377": {
+  "date": "2016-12-20",
+  "source": "external"
+ },
+ "IRWR-00382": {
+  "date": "2015-04-21",
+  "source": "irwr"
+ },
+ "IRWR-00384": {
+  "date": "2026-10-02",
+  "source": "irwr"
+ },
+ "IRWR-00388": {
+  "date": "2026-09-27",
+  "source": "irwr"
+ },
+ "IRWR-00389": {
+  "date": "2003-10-10",
+  "source": "irwr"
+ },
+ "IRWR-00391": {
+  "date": "2026-04-12",
+  "source": "irwr"
+ },
+ "IRWR-00392": {
+  "date": "2026-05-15",
+  "source": "irwr"
+ },
+ "IRWR-00393": {
+  "date": "2026-05-15",
+  "source": "irwr"
+ },
+ "IRWR-00394": {
+  "date": "2026-10-25",
+  "source": "irwr"
+ },
+ "IRWR-00398": {
+  "date": "2026-10-16",
+  "source": "irwr"
+ },
+ "IRWR-00403": {
+  "date": "1986-10-04",
+  "source": "irwr"
+ },
+ "IRWR-00404": {
+  "date": "2026-09-11",
+  "source": "irwr"
+ },
+ "IRWR-00414": {
+  "date": "2026-10-29",
+  "source": "irwr"
+ },
+ "IRWR-00415": {
+  "date": "2026-10-29",
+  "source": "irwr"
+ }
+}

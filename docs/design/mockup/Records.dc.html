@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GBR — Реестр</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C8102E;text-decoration:none}a:hover{color:#9E0C24}
+input::placeholder{color:#8A96A8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #F5F7FA; font-family: Manrope, sans-serif; color: #0B1F3A; overflow: hidden">
+  <div style="flex: 1 1 auto; overflow-y: auto; padding: 56px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px">Реестр рекордов</h1>
+    <div style="position: relative">
+      <label for="rs" style="position: absolute; left: -9999px">Поиск по реестру</label>
+      <input id="rs" type="search" placeholder="Название, имя или Record ID" style="width: 100%; box-sizing: border-box; height: 48px; border-radius: 14px; border: 1px solid #E3E7ED; background: #FFFFFF; padding: 0 14px 0 44px; font: 500 15px Manrope, sans-serif; color: #0B1F3A">
+      <svg style="position: absolute; left: 14px; top: 14px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#566275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    </div>
+    <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 13px; color: #566275">Показано {{count}} рекордов</span>
+    <sc-for list="{{shown}}" as="r" hint-placeholder-count="4">
+      <a href="Record.dc.html" style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; color: #0B1F3A; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #566275">{{r.id}}</span>
+          <span style="font-size: 12px; font-weight: 700; color: #1F6B45; background: #E5F2EA; padding: 4px 10px; border-radius: 10px">Подтверждён</span>
+        </div>
+        <span style="font-weight: 700; font-size: 16px; line-height: 1.3">{{r.title}}</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-size: 13px; color: #566275">{{r.holder}} · {{r.cc}}</span>
+          <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 15px; color: #C8102E; white-space: nowrap">{{r.result}}</span>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Основная навигация" style="flex: 0 0 auto; height: 76px; background: #FFFFFF; border-top: 1px solid #E3E7ED; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 8px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #566275; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Главная</a>
+    <a href="Records.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #C8102E; font-size: 11px; font-weight: 700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Реестр</a>
+    <a href="Verify.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #566275; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>Проверить</a>
+    <a href="Cabinet.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #566275; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Кабинет</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all' }; }
+  renderVals() {
+    const all = [
+      { id: 'GBR-WR-2026-KZ-000001', cat: 'sport', title: 'Больше всего отжиманий за один час', holder: 'Айгерим Нурланова', cc: 'KZ', result: '2 806' },
+      { id: 'GBR-WR-2026-NG-000003', cat: 'culture', title: 'Самый длинный барабанный марафон', holder: 'Chinedu Okafor', cc: 'NG', result: '122 ч' },
+      { id: 'GBR-WR-2026-UZ-000002', cat: 'culture', title: 'Самый большой казан плова', holder: 'Ташкентский центр плова', cc: 'UZ', result: '7 360 кг' },
+      { id: 'GBR-WR-2026-KE-000001', cat: 'nature', title: 'Больше всего деревьев, посаженных за день', holder: 'Green Belt Youth', cc: 'KE', result: '41 200' },
+      { id: 'GBR-WR-2026-TR-000004', cat: 'sport', title: 'Самая длинная планка на одной руке', holder: 'Emre Yıldız', cc: 'TR', result: '1 ч 12 мин' }
+    ];
+    const cats = [['all', 'Все'], ['sport', 'Спорт'], ['culture', 'Культура'], ['nature', 'Природа'], ['science', 'Наука']];
+    const on = 'flex: 0 0 auto; height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid #0B1F3A; background: #0B1F3A; color: #FFFFFF; font: 600 14px Manrope, sans-serif; cursor: pointer';
+    const off = 'flex: 0 0 auto; height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #0B1F3A; font: 600 14px Manrope, sans-serif; cursor: pointer';
+    const shown = all.filter((r) => this.state.cat === 'all' || r.cat === this.state.cat);
+    return {
+      chips: cats.map(([id, label]) => ({ label, style: this.state.cat === id ? on : off, pick: () => this.setState({ cat: id }) })),
+      shown,
+      count: shown.length
+    };
+  }
+}
+</script>
+</body>
+</html>

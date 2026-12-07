@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GBR — Заявка, доказательства</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C8102E;text-decoration:none}a:hover{color:#9E0C24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #FFFFFF; font-family: Manrope, sans-serif; color: #0B1F3A; overflow: hidden">
+  <div style="flex: 0 0 auto; padding: 52px 20px 14px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #EEF1F6">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Wizard.dc.html" aria-label="Назад" style="width: 44px; height: 44px; border-radius: 22px; background: #F5F7FA; display: flex; align-items: center; justify-content: center; color: #0B1F3A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+      </a>
+      <span style="font-size: 13px; font-weight: 700; color: #566275">Шаг 8 из 13 · Доказательства</span>
+      <span style="font-size: 13px; font-weight: 700">62%</span>
+    </div>
+    <div style="height: 6px; border-radius: 3px; background: #E3E7ED; overflow: hidden"><div style="width: 62%; height: 6px; background: #0B1F3A"></div></div>
+  </div>
+
+  <div style="flex: 1 1 auto; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">Видео, фото и документы</h1>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{req}}" as="r" hint-placeholder-count="3">
+        <div style="{{r.box}}">
+          <span style="font-size: 12px; font-weight: 700; color: #566275">{{r.label}}</span>
+          <span style="{{r.countStyle}}">{{r.have}}/{{r.need}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{sources}}" as="s" hint-placeholder-count="3">
+        <button type="button" style="height: 76px; border-radius: 16px; border: 1px dashed #A9B4C4; background: #F5F7FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 13px Manrope, sans-serif; color: #0B1F3A">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>{{s}}</button>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{files}}" as="f" hint-placeholder-count="3">
+      <div style="border: 1px solid #E3E7ED; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+            <span style="font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.name}}</span>
+            <span style="font-size: 12px; color: #566275">{{f.meta}}</span>
+          </div>
+          <span style="{{f.badgeStyle}}">{{f.badge}}</span>
+        </div>
+        <sc-if value="{{f.uploading}}" hint-placeholder-val="{{false}}">
+          <div style="height: 6px; border-radius: 3px; background: #EEF1F6; overflow: hidden"><div style="{{f.barStyle}}"></div></div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <span style="font-size: 12px; color: #566275; line-height: 1.5">Загрузка продолжается в фоне. Каждый файл проверяется по контрольной сумме SHA-256 на сервере.</span>
+  </div>
+
+  <div style="flex: 0 0 auto; padding: 12px 20px 28px; border-top: 1px solid #EEF1F6; display: flex; gap: 10px">
+    <a href="Wizard.dc.html" style="flex: 1 1 0; height: 52px; border-radius: 14px; border: 1px solid #D5DBE3; display: flex; align-items: center; justify-content: center; color: #0B1F3A; font-weight: 700; font-size: 15px">Назад</a>
+    <a href="Status.dc.html" style="flex: 2 1 0; height: 52px; border-radius: 14px; background: #0B1F3A; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px">Далее</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const box = (ok) => 'border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: ' + (ok ? '#E5F2EA' : '#F5F7FA');
+    const cs = (ok) => 'font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17px; color: ' + (ok ? '#1F6B45' : '#0B1F3A');
+    const req = [
+      { label: 'Видео', have: 1, need: 1 },
+      { label: 'Фото', have: 1, need: 2 },
+      { label: 'Протокол', have: 0, need: 1 }
+    ].map((r) => ({ ...r, box: box(r.have >= r.need), countStyle: cs(r.have >= r.need) }));
+    const ok = 'font-size: 12px; font-weight: 700; color: #1F6B45; background: #E5F2EA; padding: 4px 10px; border-radius: 10px; white-space: nowrap';
+    const busy = 'font-size: 12px; font-weight: 700; color: #0B1F3A; background: #EEF1F6; padding: 4px 10px; border-radius: 10px; white-space: nowrap';
+    const files = [
+      { name: 'attempt_full_camera1.mp4', meta: 'Видео · 1,2 ГБ', badge: '64%', badgeStyle: busy, uploading: true, barStyle: 'width: 64%; height: 6px; background: #C8102E' },
+      { name: 'judges_photo.jpg', meta: 'Фото · 4,8 МБ', badge: 'Проверено', badgeStyle: ok, uploading: false, barStyle: '' },
+      { name: 'start_line.jpg', meta: 'Фото · 3,1 МБ', badge: '12%', badgeStyle: busy, uploading: true, barStyle: 'width: 12%; height: 6px; background: #C8102E' }
+    ];
+    return { req, files, sources: ['Камера', 'Галерея', 'Файлы'] };
+  }
+}
+</script>
+</body>
+</html>

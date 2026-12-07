@@ -1,0 +1,126 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "copyright": "2026 Global Best of Records",
+    "categories": [
+      "REFERENCE",
+      "ENTERTAINMENT"
+    ],
+    "advisory": {
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "contests": "NONE",
+      "gamblingSimulated": "NONE",
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "medicalOrTreatmentInformation": "NONE",
+      "profanityOrCrudeHumor": "NONE",
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "violenceCartoonOrFantasy": "NONE",
+      "violenceRealistic": "NONE",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "gunsOrOtherWeapons": "NONE",
+      "gambling": false,
+      "unrestrictedWebAccess": false,
+      "seventeenPlus": false,
+      "lootBox": false,
+      "advertising": false,
+      "ageAssurance": false,
+      "healthOrWellnessTopics": false,
+      "messagingAndChat": false,
+      "parentalControls": false,
+      "userGeneratedContent": false,
+      "kidsAgeBand": null,
+      "ageRatingOverride": "NONE",
+      "koreaAgeRatingOverride": "NONE"
+    },
+    "info": {
+      "ru": {
+        "title": "Global Best Of Records",
+        "subtitle": "Книга рекордов Азии и Африки",
+        "keywords": [
+          "рекорды",
+          "книга рекордов",
+          "мировой рекорд",
+          "реестр",
+          "сертификат",
+          "достижения",
+          "Азия",
+          "Африка",
+          "GBR",
+          "IRWR"
+        ],
+        "promoText": "Реестр мировых рекордов 102 стран Азии и Африки. Ищите рекорды, проверяйте сертификаты по QR-коду и подавайте заявку на свой рекорд.",
+        "description": "Global Best Of Records (GBR) — книга мировых рекордов для Азии и Африки. В приложении собран официальный реестр рекордов 102 стран, и здесь же можно подать заявку на собственный рекорд.\n\nРЕЕСТР РЕКОРДОВ\n• Сотни подтверждённых рекордов в 10 категориях: спорт и параспорт, культура и искусство, архитектура, природа, экономика и другие.\n• Поиск по названию, имени владельца или номеру записи (Record ID).\n• Страница каждого рекорда: описание, результат, дата и место, страна и фотографии.\n\nПРОВЕРКА СЕРТИФИКАТОВ\n• Каждый сертификат GBR можно проверить по QR-коду или номеру: приложение покажет, настоящий ли он и кому выдан.\n\nЗАЯВКА НА РЕКОРД\n• Расскажите о своём достижении за пару минут: имя, фамилия, возраст, телефон, e-mail и описание.\n• Следите за статусом заявки в кабинете и получайте уведомления, когда он меняется.\n• За участников младше 18 лет заявку подтверждает родитель или законный представитель.\n\nНА ВАШЕМ ЯЗЫКЕ\n• Русский, английский и французский.\n\nОтправка заявки не означает, что рекорд зарегистрирован: каждую заявку рассматривает команда GBR. Мы бережно относимся к персональным данным: телефон, e-mail и возраст никогда не публикуются, а показ имени в реестре можно отключить.",
+        "marketingUrl": "https://globalbestrecords.org/ru/",
+        "supportUrl": "https://globalbestrecords.org/ru/contacts/",
+        "privacyPolicyUrl": "https://globalbestrecords.org/ru/privacy/",
+        "screenshots": {
+          "APP_IPHONE_67": [
+            "./store/screenshots/01-home-ru.jpg",
+            "./store/screenshots/02-registry-ru.jpg",
+            "./store/screenshots/03-record-ru.jpg",
+            "./store/screenshots/04-apply-ru.jpg"
+          ]
+        }
+      },
+      "en-US": {
+        "title": "Global Best Of Records",
+        "subtitle": "Book of Records: Asia & Africa",
+        "keywords": [
+          "records",
+          "world record",
+          "book of records",
+          "registry",
+          "certificate",
+          "achievement",
+          "Asia",
+          "Africa",
+          "GBR",
+          "IRWR"
+        ],
+        "promoText": "The world records registry of 102 countries of Asia and Africa. Browse records, verify certificates by QR code and apply for your own record.",
+        "description": "Global Best Of Records (GBR) is the world book of records for Asia and Africa. The app holds the official registry of records from 102 countries, and lets you apply for a record of your own.\n\nRECORDS REGISTRY\n• Hundreds of confirmed records in 10 categories: sport and para sport, culture and art, architecture, nature, economy and more.\n• Search by title, holder's name or Record ID.\n• A page for every record: description, result, date and place, country and photos.\n\nCERTIFICATE CHECK\n• Every GBR certificate can be checked by its QR code or number: the app shows whether it is genuine and who it was issued to.\n\nAPPLY FOR A RECORD\n• Tell us about your achievement in a couple of minutes: first name, last name, age, phone, e-mail and a description.\n• Follow your application's status in the cabinet and get notified when it changes.\n• For applicants under 18, a parent or legal guardian confirms the application.\n\nIN YOUR LANGUAGE\n• English, Russian and French.\n\nSubmitting an application does not mean the record is registered: the GBR team reviews every application. We take care of personal data: phone, e-mail and age are never published, and you can hide your name in the registry.",
+        "marketingUrl": "https://globalbestrecords.org/en/",
+        "supportUrl": "https://globalbestrecords.org/en/contacts/",
+        "privacyPolicyUrl": "https://globalbestrecords.org/en/privacy/",
+        "screenshots": {
+          "APP_IPHONE_67": [
+            "./store/screenshots/01-home-en.jpg",
+            "./store/screenshots/02-registry-ru.jpg",
+            "./store/screenshots/03-record-ru.jpg",
+            "./store/screenshots/04-apply-ru.jpg"
+          ]
+        }
+      },
+      "fr-FR": {
+        "title": "Global Best Of Records",
+        "subtitle": "Records d'Asie et d'Afrique",
+        "keywords": [
+          "records",
+          "record du monde",
+          "livre des records",
+          "registre",
+          "certificat",
+          "exploit",
+          "Asie",
+          "Afrique",
+          "GBR"
+        ],
+        "promoText": "Le registre des records du monde de 102 pays d'Asie et d'Afrique. Parcourez les records, vérifiez les certificats par QR code et déposez votre propre record.",
+        "description": "Global Best Of Records (GBR) est le livre des records du monde pour l'Asie et l'Afrique. L'application réunit le registre officiel des records de 102 pays et permet de déposer une demande pour votre propre record.\n\nREGISTRE DES RECORDS\n• Des centaines de records confirmés dans 10 catégories : sport et parasport, culture et art, architecture, nature, économie et plus encore.\n• Recherche par titre, nom du détenteur ou numéro d'enregistrement (Record ID).\n• Une page pour chaque record : description, résultat, date et lieu, pays et photos.\n\nVÉRIFICATION DES CERTIFICATS\n• Chaque certificat GBR se vérifie par son QR code ou son numéro : l'application indique s'il est authentique et à qui il a été délivré.\n\nDEMANDE DE RECORD\n• Présentez votre exploit en quelques minutes : prénom, nom, âge, téléphone, e-mail et description.\n• Suivez le statut de votre demande dans votre espace et recevez une notification à chaque changement.\n• Pour les moins de 18 ans, un parent ou représentant légal confirme la demande.\n\nDANS VOTRE LANGUE\n• Français, anglais et russe.\n\nLe dépôt d'une demande ne signifie pas que le record est enregistré : l'équipe GBR examine chaque demande. Nous protégeons vos données personnelles : le téléphone, l'e-mail et l'âge ne sont jamais publiés, et vous pouvez masquer votre nom dans le registre.",
+        "marketingUrl": "https://globalbestrecords.org/fr/",
+        "supportUrl": "https://globalbestrecords.org/fr/contacts/",
+        "privacyPolicyUrl": "https://globalbestrecords.org/fr/privacy/",
+        "screenshots": {
+          "APP_IPHONE_67": [
+            "./store/screenshots/01-home-fr.jpg",
+            "./store/screenshots/02-registry-ru.jpg",
+            "./store/screenshots/03-record-ru.jpg",
+            "./store/screenshots/04-apply-ru.jpg"
+          ]
+        }
+      }
+    }
+  }
+}

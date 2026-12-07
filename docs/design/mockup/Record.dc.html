@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GBR — Карточка рекорда</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C8102E;text-decoration:none}a:hover{color:#9E0C24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #F5F7FA; font-family: Manrope, sans-serif; color: #0B1F3A; overflow: hidden">
+  <div style="flex: 1 1 auto; overflow-y: auto">
+    <div style="background: #0B1F3A; color: #FFFFFF; padding: 52px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <a href="Records.dc.html" aria-label="Назад" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #3A4C68; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+        </a>
+        <span style="font-size: 12px; font-weight: 700; color: #0B1F3A; background: #BFE5CF; padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; gap: 6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Подтверждённый рекорд</span>
+      </div>
+      <span style="font-size: 12px; letter-spacing: 1px; color: #AEB9C9; font-weight: 700">GBR-WR-2026-KZ-000001</span>
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">Больше всего отжиманий за один час</h1>
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 48px; color: #FF6B80">2 806</span>
+        <span style="font-size: 16px; color: #C9D2DE">отжиманий</span>
+      </div>
+      <span style="font-size: 15px; color: #FFFFFF; font-weight: 600">Айгерим Нурланова · Казахстан</span>
+    </div>
+
+    <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+      <dl style="margin: 0; background: #FFFFFF; border-radius: 18px; padding: 4px 16px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+        <sc-for list="{{rows}}" as="row" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #EEF1F6">
+            <dt style="font-size: 14px; color: #566275">{{row.k}}</dt>
+            <dd style="margin: 0; font-size: 14px; font-weight: 600; text-align: right">{{row.v}}</dd>
+          </div>
+        </sc-for>
+      </dl>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; gap: 16px; align-items: center; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+        <svg width="84" height="84" viewBox="0 0 21 21" role="img" aria-label="QR-код проверки" style="flex: 0 0 auto">
+          <rect width="21" height="21" fill="#FFFFFF"></rect>
+          <path fill="#0B1F3A" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM8 9h2v3H8zM11 9h3v2h-3zM15 8h2v2h-2zM18 9h3v2h-3zM13 12h2v3h-2zM16 12h3v2h-3zM8 13h4v2H8zM9 16h2v3H9zM12 17h3v2h-3zM16 15h2v3h-2zM19 15h2v2h-2zM18 19h3v2h-3zM14 19h2v2h-2zM0 8h3v2H0zM4 9h3v2H4zM1 11h3v2H1zM5 12h2v1H5z"></path>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-weight: 700; font-size: 15px">Сертификат GBR-C-2026-0000001</span>
+          <span style="font-size: 13px; line-height: 1.45; color: #566275">PDF с цифровой подписью Ed25519. QR ведёт на эту страницу.</span>
+        </div>
+      </div>
+
+      <a href="Status.dc.html" style="height: 52px; border-radius: 14px; background: #C8102E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 15px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Скачать сертификат</a>
+      <button type="button" style="height: 52px; border-radius: 14px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #0B1F3A; font: 700 15px Manrope, sans-serif">Поделиться ссылкой</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      rows: [
+        { k: 'Категория', v: 'Спорт и фитнес' },
+        { k: 'Дата', v: '1 сентября 2026' },
+        { k: 'Место', v: 'Barys Arena, Астана' },
+        { k: 'Зарегистрирован', v: '4 октября 2026' },
+        { k: 'Статус', v: 'Действующий' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

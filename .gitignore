@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+.env
+.env.local
+supabase/.branches
+supabase/.temp
+supabase/functions/.env
+.superpowers/
+shared/*.tmp
+supabase/functions/**/.env
+supabase/functions/.env.staging
+supabase/demo/.staff-totp.json
+web/dist/
+
+# TypeScript incremental build state
+*.tsbuildinfo
+
+# Local caches of imports (scripts/news-import.ts)
+.cache/

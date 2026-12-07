@@ -1,0 +1,35 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "environment": "production",
+      "autoIncrement": true
+    },
+    "testflight": {
+      "extends": "production",
+      "environment": "preview"
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6832217347"
+      }
+    },
+    "testflight": {
+      "ios": {
+        "ascAppId": "6832217347"
+      }
+    }
+  }
+}

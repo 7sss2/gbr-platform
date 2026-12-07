@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBR — режим сотрудника (макеты 3c)</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0B1F3A; --red:#C8102E; --redDark:#9E0C24; --bg:#F5F7FA; --muted:#566275; --mutedLight:#8A96A8;
+          --line:#E3E7ED; --line2:#D5DBE3; --chip:#EEF1F6; --success:#1F6B45; --successBg:#E5F2EA; --warning:#7A4A00; --warningBg:#FFF1D6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#DDE2EA; font-family: Manrope, sans-serif; color:var(--navy); }
+  header.page { padding: 28px 32px 8px; }
+  header.page h1 { font-family: Unbounded, sans-serif; font-size: 22px; margin: 0 0 6px; }
+  header.page p { margin: 0; color: var(--muted); font-size: 14px; max-width: 900px; line-height: 1.5; }
+  .row { display:flex; flex-wrap:wrap; gap: 36px; padding: 20px 32px 40px; align-items:flex-start; }
+  .shot { display:flex; flex-direction:column; gap:10px; width: 314px; }
+  .shot .cap { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .shot .cap b { color: var(--navy); display:block; font-size: 14px; margin-bottom: 2px; }
+  /* iPhone frame: 390x844 scaled to 0.78 */
+  .phone { width: 314px; height: 678px; border-radius: 46px; background:#0B0F16; padding: 10px; box-shadow: 0 18px 40px rgba(11,31,58,.25); }
+  .screen { width: 390px; height: 844px; transform: scale(.75); transform-origin: top left; border-radius: 46px; overflow:hidden;
+            background: var(--bg); display:flex; flex-direction:column; position:relative; }
+  .island { position:absolute; top:11px; left:50%; transform:translateX(-50%); width:120px; height:34px; border-radius:20px; background:#000; z-index:5; }
+  .status { height: 54px; flex: 0 0 auto; display:flex; justify-content:space-between; align-items:flex-end; padding: 0 30px 6px; font-weight:700; font-size:15px; }
+  .body { flex: 1 1 auto; overflow:hidden; padding: 8px 20px 16px; display:flex; flex-direction:column; gap: 14px; }
+  .white { background: #fff; }
+  h2.t { font-family: Unbounded, sans-serif; font-weight:700; font-size: 24px; margin: 0; }
+  h3.t { font-family: Unbounded, sans-serif; font-weight:700; font-size: 17px; margin: 0; }
+  .muted { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .small { font-size: 12px; color: var(--muted); }
+  .card { background:#fff; border-radius:18px; padding: 16px; box-shadow: 0 1px 2px rgba(11,31,58,.06); display:flex; flex-direction:column; gap: 8px; }
+  .btn { height: 52px; border-radius: 14px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size: 16px; }
+  .btn.red { background: var(--red); color:#fff; } .btn.navy { background: var(--navy); color:#fff; }
+  .btn.ghost { background:#fff; border:1px solid var(--line2); color: var(--navy); }
+  .btn.sm { height: 44px; font-size: 15px; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field label { font-weight:700; font-size: 13px; }
+  .input { height: 48px; border-radius: 14px; border: 1px solid var(--line2); background:#fff; display:flex; align-items:center; padding: 0 14px; font-size:15px; color: var(--mutedLight); }
+  .code { letter-spacing: 14px; font-size: 26px; font-weight:700; color: var(--navy); justify-content:center; height: 60px; }
+  .chips { display:flex; gap:8px; flex-wrap:nowrap; overflow:hidden; }
+  .chip { height: 36px; padding: 0 14px; border-radius: 18px; border:1px solid var(--line2); background:#fff; display:flex; align-items:center; font-weight:600; font-size: 13px; white-space:nowrap; }
+  .chip.on { background: var(--navy); border-color: var(--navy); color:#fff; }
+  .chip .n { margin-left: 6px; font-size: 11px; background: var(--chip); color: var(--navy); border-radius: 9px; padding: 1px 6px; }
+  .chip.on .n { background: rgba(255,255,255,.2); color:#fff; }
+  .badge { display:inline-flex; align-items:center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight:700; }
+  .b-review { background: var(--warningBg); color: var(--warning); }
+  .b-ok { background: var(--successBg); color: var(--success); }
+  .b-bad { background: #FBE4E8; color: var(--redDark); }
+  .b-grey { background: var(--chip); color: var(--muted); }
+  .b-red { background: var(--red); color:#fff; }
+  .between { display:flex; justify-content:space-between; align-items:center; gap: 8px; }
+  .title { font-weight:700; font-size: 16px; line-height: 1.3; }
+  .tabbar { flex: 0 0 auto; height: 84px; background:#fff; border-top:1px solid var(--line); display:grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px 22px; }
+  .tab { display:flex; flex-direction:column; align-items:center; gap:4px; font-size: 11px; font-weight:600; color: var(--mutedLight); }
+  .tab.on { color: var(--red); }
+  .tab svg { width: 22px; height: 22px; }
+  .hdr { display:flex; align-items:center; gap: 12px; }
+  .back { width: 40px; height: 40px; border-radius: 20px; background: var(--bg); display:flex; align-items:center; justify-content:center; }
+  .sec { font-family: Unbounded, sans-serif; font-weight:700; font-size: 15px; margin-top: 4px; }
+  .file { display:flex; align-items:center; gap: 12px; }
+  .thumb { width: 46px; height: 46px; border-radius: 10px; background: var(--chip); display:flex; align-items:center; justify-content:center; flex: 0 0 auto; }
+  .kv { display:grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 13px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .counters { display:flex; gap: 8px; }
+  .counter { flex:1; background: var(--chip); border-radius: 12px; padding: 8px 10px; font-size: 12px; }
+  .counter b { display:block; font-size: 16px; }
+  .counter.ok { background: var(--successBg); color: var(--success); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius: 24px 24px 0 0; padding: 12px 20px 30px; display:flex; flex-direction:column; gap: 12px; box-shadow: 0 -8px 30px rgba(11,31,58,.18); z-index: 4; }
+  .dim { position:absolute; inset:0; background: rgba(11,31,58,.45); z-index: 3; }
+  .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line2); align-self:center; }
+  .radio { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--line2); flex: 0 0 auto; }
+  .radio.on { border: 7px solid var(--navy); }
+  .video { height: 230px; border-radius: 16px; background: linear-gradient(135deg,#1B2B44,#0B1F3A); position:relative; display:flex; align-items:center; justify-content:center; }
+  .play { width: 64px; height: 64px; border-radius: 32px; background: rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; }
+  .scrub { position:absolute; left: 14px; right: 14px; bottom: 14px; display:flex; align-items:center; gap: 8px; color:#fff; font-size: 12px; font-weight:600; }
+  .bar { flex:1; height: 4px; background: rgba(255,255,255,.3); border-radius: 2px; position:relative; }
+  .bar i { position:absolute; left:0; top:0; bottom:0; width: 38%; background: var(--red); border-radius: 2px; }
+  .hash { font-family: ui-monospace, Menlo, monospace; font-size: 11px; word-break: break-all; color: var(--muted); }
+  .cmt { background: var(--bg); border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+  .cmt .who { font-weight: 700; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .qr { width: 168px; height: 168px; align-self:center; background:
+        conic-gradient(from 90deg at 18% 18%, var(--navy) 25%, transparent 0) 0 0/24px 24px,
+        repeating-linear-gradient(45deg, var(--navy) 0 6px, #fff 6px 12px); border: 10px solid #fff; outline: 1px solid var(--line2); border-radius: 8px; opacity:.9; }
+  .note { font-size: 12px; color: var(--muted); background: var(--chip); border-radius: 12px; padding: 10px 12px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Режим сотрудника — как это будет выглядеть на iPhone</h1>
+  <p>Макеты по разделам 1–3 дизайна плана 3c (ещё не реализовано). Стиль — как в существующих макетах приложения. Тексты — русская версия; английская будет такой же. Данные вымышленные.</p>
+</header>
+
+<div class="row">
+
+  <!-- 1. MFA enroll -->
+  <div class="shot">
+    <div class="phone"><div class="screen white">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <h2 class="t">Работа</h2>
+        <div class="muted">Для доступа к заявкам подключите второй фактор. Отсканируйте QR-код в приложении-аутентификаторе (Google Authenticator, 1Password, Authy).</div>
+        <div class="qr"></div>
+        <div class="field"><label>Или введите ключ вручную</label>
+          <div class="input" style="font-family: ui-monospace, Menlo, monospace; color: var(--navy); font-size: 13px">JBSW Y3DP EHPK 3PXP</div></div>
+        <div class="field"><label>Код из приложения</label><div class="input code">4 8 2 _ _ _</div></div>
+        <div class="btn red">Подключить</div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Реестр</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Проверить</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Работа</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>1. Первый вход: подключение MFA</b>Вкладка «Работа» видна только сотрудникам. Без второго фактора кейсы не загружаются — RLS требует aal2.</div>
+  </div>
+
+  <!-- 2. Step-up code -->
+  <div class="shot">
+    <div class="phone"><div class="screen white">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body" style="justify-content:center; gap: 18px">
+        <div style="width:64px;height:64px;border-radius:32px;background:var(--chip);display:flex;align-items:center;justify-content:center;align-self:center">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h2 class="t" style="text-align:center; font-size: 21px">Подтвердите вход</h2>
+        <div class="muted" style="text-align:center">Введите 6-значный код из приложения-аутентификатора, чтобы открыть рабочие заявки.</div>
+        <div class="input code">7 1 9 3 0 _</div>
+        <div class="btn red">Продолжить</div>
+        <div class="small" style="text-align:center">Потеряли доступ к аутентификатору? Обратитесь к администратору GBR.</div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Реестр</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Проверить</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Работа</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>2. Следующие входы: код (step-up)</b>Заявительская часть кода не требует. Код нужен один раз за сессию, при открытии «Работы».</div>
+  </div>
+
+  <!-- 3. Admin queue -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="between"><h2 class="t">Работа</h2><span class="badge b-grey">Супер-админ</span></div>
+        <div class="chips">
+          <div class="chip on">Без эксперта<span class="n">3</span></div>
+          <div class="chip">Ждут решения<span class="n">2</span></div>
+          <div class="chip">На рассмотрении<span class="n">7</span></div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="small" style="font-weight:700">APP-2026-000018</span><span class="badge b-review">На рассмотрении</span></div>
+          <div class="title">Больше всего отжиманий за один час</div>
+          <div class="small">Спорт · Казахстан · Aigerim Testova</div>
+          <div class="between"><span class="small" style="color:var(--redDark);font-weight:700">Эксперт не назначен</span><span class="small">в работе 6 дн.</span></div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="small" style="font-weight:700">APP-2026-000021</span><span class="badge b-review">Нужны доказательства</span></div>
+          <div class="title">Самый длинный бумажный журавлик-гирлянда</div>
+          <div class="small">Культура · Узбекистан · Dilnoza R.</div>
+          <div class="between"><span class="small" style="color:var(--redDark);font-weight:700">Эксперт не назначен</span><span class="small">в работе 4 дн.</span></div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="small" style="font-weight:700">APP-2026-000024</span><span class="badge b-review">На рассмотрении</span></div>
+          <div class="title">Массовый забег в национальных костюмах</div>
+          <div class="small">Массовое участие · Кения · Nairobi Runners</div>
+          <div class="between"><span class="small" style="color:var(--redDark);font-weight:700">Эксперт не назначен</span><span class="small">в работе 1 дн.</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Реестр</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Проверить</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Работа</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>3. Очередь супер-админа</b>Чипы с числом дел, по умолчанию «Без эксперта». Сначала самые старые. Ещё правее: «Ждут заявителя», «Завершённые».</div>
+  </div>
+
+  <!-- 4. Expert queue -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="between"><h2 class="t">Работа</h2><span class="badge b-grey">Эксперт</span></div>
+        <div class="chips">
+          <div class="chip on">К работе<span class="n">2</span></div>
+          <div class="chip">Ждут заявителя<span class="n">1</span></div>
+          <div class="chip">Завершённые</div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="small" style="font-weight:700">APP-2026-000016</span><span class="badge b-review">На рассмотрении</span></div>
+          <div class="title">Самая долгая стойка на руках</div>
+          <div class="small">Спорт · Турция · Mehmet Y.</div>
+          <div class="between"><span class="small">Доказательства: 3 из 4 оценены</span><span class="small">в работе 9 дн.</span></div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="small" style="font-weight:700">APP-2026-000018</span><span class="badge b-review">На рассмотрении</span></div>
+          <div class="title">Больше всего отжиманий за один час</div>
+          <div class="small">Спорт · Казахстан · Aigerim Testova</div>
+          <div class="between"><span class="small">Доказательства: 0 из 4 оценены</span><span class="small">в работе 6 дн.</span></div>
+        </div>
+        <div class="note">Эксперт видит только назначенные ему дела — это гарантирует RLS, а не фильтр в приложении.</div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Реестр</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Проверить</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Работа</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>4. Очередь эксперта</b>Только назначенные ему дела. В карточке — прогресс оценки доказательств.</div>
+  </div>
+
+  <!-- 5. Case top + assign sheet -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="hdr"><div class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></div>
+          <span class="small" style="font-weight:700">APP-2026-000018</span><span style="flex:1"></span><span class="badge b-review">На рассмотрении</span></div>
+        <div style="font-family:Unbounded,sans-serif;font-weight:700;font-size:20px;line-height:1.3">Больше всего отжиманий за один час</div>
+        <div class="card">
+          <div class="kv">
+            <span>Заявитель</span><span>Aigerim Testova</span>
+            <span>Результат</span><span><b>1250 раз</b></span>
+            <span>Дата, место</span><span>20 сентября 2026, Алматы</span>
+            <span>Эксперт</span><span style="color:var(--redDark);font-weight:700">не назначен</span>
+          </div>
+          <div class="btn navy sm">Назначить эксперта</div>
+        </div>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <h3 class="t">Назначить эксперта</h3>
+        <div class="file"><div class="radio on"></div><div style="flex:1"><div class="title" style="font-size:15px">Ерлан Касымов</div><div class="small">открытых дел: 2</div></div></div>
+        <div class="file"><div class="radio"></div><div style="flex:1"><div class="title" style="font-size:15px">Fatima Bello</div><div class="small">открытых дел: 5</div></div></div>
+        <div class="file"><div class="radio"></div><div style="flex:1"><div class="title" style="font-size:15px">Zeynep Aydın</div><div class="small">открытых дел: 0</div></div></div>
+        <div class="btn red">Назначить</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>5. Дело + назначение эксперта</b>Супер-админ выбирает эксперта в нижней панели. Нагрузка — число открытых дел.</div>
+  </div>
+
+  <!-- 6. Case evidence + witnesses -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body" style="gap:10px">
+        <div class="sec">Доказательства</div>
+        <div class="counters">
+          <div class="counter ok"><b>1/1</b>Видео</div><div class="counter ok"><b>2/2</b>Фото</div><div class="counter ok"><b>1/1</b>Протокол</div>
+        </div>
+        <div class="card" style="gap:12px">
+          <div class="file"><div class="thumb">▶</div><div style="flex:1"><div class="title" style="font-size:14px">video.mp4</div><div class="small">EVD-2026-000041 · 11 КБ · v1</div></div><span class="badge b-ok">Принят</span></div>
+          <div class="file"><div class="thumb">▣</div><div style="flex:1"><div class="title" style="font-size:14px">photo1.jpg</div><div class="small">EVD-2026-000042 · 💬 1</div></div><span class="badge b-bad">Отклонён</span></div>
+          <div class="file"><div class="thumb">▣</div><div style="flex:1"><div class="title" style="font-size:14px">photo2.jpg</div><div class="small">EVD-2026-000043</div></div><span class="badge b-grey">Не оценён</span></div>
+          <div class="file"><div class="thumb">PDF</div><div style="flex:1"><div class="title" style="font-size:14px">protocol.pdf</div><div class="small">EVD-2026-000044</div></div><span class="badge b-grey">Не оценён</span></div>
+        </div>
+        <div class="sec">Свидетели</div>
+        <div class="card">
+          <div class="between"><span class="title" style="font-size:15px">Judge Two</span><span class="badge b-ok">Подтвердил</span></div>
+          <div class="small">judge2-e2e@gbr.test · 8 октября, 12:29</div>
+          <div class="cmt">«Я считал отжимания счётчиком весь час; счёт совпал со вторым судьёй.»</div>
+          <div class="small" style="color:var(--red);font-weight:700">Подробнее: IP, устройство, документ →</div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="title" style="font-size:15px">Judge One</span><span class="badge b-review">Ожидается</span></div>
+          <div class="small">judge1-e2e@gbr.test · приглашён 8 октября</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="cap"><b>6. Дело: доказательства и свидетели</b>Статус оценки у каждого файла. IP и устройство свидетеля — только по нажатию «Подробнее».</div>
+  </div>
+
+  <!-- 7. Evidence viewer -->
+  <div class="shot">
+    <div class="phone"><div class="screen white">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body" style="gap:12px">
+        <div class="hdr"><div class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></div><span class="title">video.mp4</span></div>
+        <div class="video"><div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0B1F3A"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="scrub"><span>0:46</span><div class="bar"><i></i></div><span>2:00</span></div></div>
+        <div class="kv"><span>Номер</span><span>EVD-2026-000041 · версия 1</span><span>Загружен</span><span>8 октября, 12:27</span></div>
+        <div class="hash">SHA-256 ✓ 9f2c4e1b7a05d3c86e2b4f9d0a7c1e53b8d64f2a90c7e1b35d48a6f0c2e9b17d</div>
+        <div style="display:flex;gap:10px"><div class="btn ghost sm" style="flex:1;color:var(--redDark)">Отклонить</div><div class="btn navy sm" style="flex:1">Принять</div></div>
+        <div class="sec">Комментарии</div>
+        <div class="cmt"><div class="who">GBR · 8 октября</div>Таймер виден на всём протяжении записи, монтажных склеек нет.</div>
+        <div class="input">Комментарий для заявителя…</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>7. Просмотр видео и оценка</b>Плеер внутри приложения по подписанной ссылке. Комментарий виден заявителю от имени «GBR».</div>
+  </div>
+
+  <!-- 8. Applicant sees assessment -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body" style="gap:12px">
+        <div style="background:var(--warningBg);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-weight:700;color:var(--warning)">Эксперт просит дополнительные доказательства</div>
+          <div class="muted" style="color:var(--navy)">Пришлите фото, где видно табло с итоговым счётом.</div>
+          <div class="small" style="color:var(--warning);font-weight:700">Срок: 15 октября 2026 г.</div>
+        </div>
+        <div class="card" style="gap:12px">
+          <h3 class="t" style="font-size:16px">Ваши файлы</h3>
+          <div class="file"><div class="thumb">▶</div><div style="flex:1"><div class="title" style="font-size:14px">video.mp4</div><div class="small">Видео</div></div><span class="badge b-ok">Принят</span></div>
+          <div class="file"><div class="thumb">▣</div><div style="flex:1"><div class="title" style="font-size:14px">photo1.jpg</div><div class="small">Фото</div></div><span class="badge b-bad">Отклонён</span></div>
+          <div class="cmt"><div class="who">GBR</div>На фото не видно табло со счётом — добавьте снимок крупным планом.</div>
+          <div class="file"><div class="thumb">▣</div><div style="flex:1"><div class="title" style="font-size:14px">photo2.jpg</div><div class="small">Фото</div></div><span class="badge b-ok">Принят</span></div>
+          <div class="btn ghost sm">+ Добавить файл</div>
+        </div>
+        <div class="btn red">Отправить на повторное рассмотрение</div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Реестр</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Проверить</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Работа</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>8. Что видит заявитель</b>Экран заявки из 3b с запросом доказательств: у файлов появляется оценка и комментарий от «GBR» без имени эксперта. Вкладка «Работа» тут видна только потому, что этот пользователь — сотрудник.</div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GBR — Статус заявки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C8102E;text-decoration:none}a:hover{color:#9E0C24}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #F5F7FA; font-family: Manrope, sans-serif; color: #0B1F3A; overflow: hidden">
+  <div style="flex: 1 1 auto; overflow-y: auto">
+    <div style="padding: 52px 20px 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #EEF1F6">
+      <a href="Cabinet.dc.html" aria-label="Назад" style="width: 44px; height: 44px; border-radius: 22px; background: #F5F7FA; display: flex; align-items: center; justify-content: center; color: #0B1F3A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+      </a>
+      <span style="font-size: 12px; font-weight: 700; color: #566275">APP-2026-000014</span>
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25">Больше всего отжиманий за один час</h1>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{demo}}" as="d" hint-placeholder-count="2">
+          <button type="button" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+      <ol style="margin: 0; padding: 18px 16px; list-style: none; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+        <sc-for list="{{timeline}}" as="t" hint-placeholder-count="6">
+          <li style="display: flex; gap: 14px">
+            <div style="display: flex; flex-direction: column; align-items: center; flex: 0 0 auto">
+              <span style="{{t.dot}}"></span>
+              <sc-if value="{{t.line}}" hint-placeholder-val="{{true}}"><span style="width: 2px; flex: 1 1 auto; min-height: 22px; background: #E3E7ED"></span></sc-if>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 16px">
+              <span style="{{t.titleStyle}}">{{t.title}}</span>
+              <span style="font-size: 13px; color: #566275">{{t.note}}</span>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+
+      <sc-if value="{{certified}}" hint-placeholder-val="{{false}}">
+        <div style="background: #0B1F3A; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 11px; letter-spacing: 2px; color: #FF6B80; font-weight: 700">CERTIFICATE OF WORLD RECORD</span>
+          <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3">Рекорд зарегистрирован</span>
+          <span style="font-size: 14px; color: #C9D2DE">GBR-WR-2026-KZ-000001 · сертификат GBR-C-2026-0000001</span>
+          <a href="Record.dc.html" style="height: 48px; border-radius: 14px; background: #C8102E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">Открыть сертификат</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{reviewing}}" hint-placeholder-val="{{true}}">
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+          <span style="font-weight: 700; font-size: 15px">Сообщение эксперта</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #33415A">Видео получено, проверяем подсчёт. Ответ обычно занимает до 10 рабочих дней.</span>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { stage: 'review' }; }
+  renderVals() {
+    const certified = this.state.stage === 'certified';
+    const steps = [
+      ['Черновик', '1 сентября'],
+      ['Оплата', '150 USD · 2 сентября'],
+      ['Подана и проверена автоматически', '2 сентября'],
+      ['На рассмотрении у эксперта', certified ? 'завершено 3 октября' : 'сейчас'],
+      ['Решение', certified ? 'одобрено 4 октября' : 'ожидается'],
+      ['Сертификат', certified ? 'выпущен 4 октября' : 'после одобрения']
+    ];
+    const current = certified ? 6 : 3;
+    const timeline = steps.map(([title, note], i) => {
+      const done = i < current || certified;
+      const now = i === current && !certified;
+      const bg = done ? '#0B1F3A' : now ? '#C8102E' : '#FFFFFF';
+      const border = done || now ? bg : '#C3CBD6';
+      return {
+        title, note,
+        line: i < steps.length - 1,
+        dot: 'width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 2px solid ' + border + '; background: ' + bg,
+        titleStyle: 'font-size: 15px; font-weight: ' + (now ? '800' : '600') + '; color: ' + (done || now ? '#0B1F3A' : '#7A8899')
+      };
+    });
+    const on = 'height: 40px; border-radius: 12px; border: 1px solid #0B1F3A; background: #0B1F3A; color: #FFFFFF; font: 700 13px Manrope, sans-serif; cursor: pointer';
+    const off = 'height: 40px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #0B1F3A; font: 700 13px Manrope, sans-serif; cursor: pointer';
+    return {
+      timeline, certified, reviewing: !certified,
+      demo: [
+        { label: 'На рассмотрении', style: certified ? off : on, pick: () => this.setState({ stage: 'review' }) },
+        { label: 'Сертифицировано', style: certified ? on : off, pick: () => this.setState({ stage: 'certified' }) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

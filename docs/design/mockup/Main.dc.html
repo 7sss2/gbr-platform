@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GBR — Главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C8102E;text-decoration:none}a:hover{color:#9E0C24}
+input::placeholder{color:#8A96A8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #F5F7FA; font-family: Manrope, sans-serif; color: #0B1F3A; overflow: hidden">
+  <div style="flex: 1 1 auto; overflow-y: auto">
+    <div style="background: #0B1F3A; color: #FFFFFF; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="width: 40px; height: 40px; border-radius: 12px; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px">GBR</div>
+          <div style="display: flex; flex-direction: column">
+            <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 15px">GBR Records</span>
+            <span style="font-size: 11px; color: #AEB9C9; letter-spacing: 1px">ASIA · AFRICA</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Язык" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #3A4C68; background: transparent; color: #FFFFFF; font: 600 13px Manrope, sans-serif">RU</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 8px">
+        <span style="font-size: 11px; letter-spacing: 2px; color: #FF6B80; font-weight: 700">THE WORLD BOOK OF RECORDS</span>
+        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Каждый рекорд — это история</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9D2DE">Проверьте рекорд по Record ID или подайте заявку на свой.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <label for="q" style="font-size: 13px; color: #C9D2DE">Record ID, номер сертификата или имя</label>
+        <div style="display: flex; gap: 8px">
+          <input id="q" type="text" placeholder="GBR-WR-2026-KZ-000001" style="flex: 1 1 auto; min-width: 0; height: 48px; border-radius: 14px; border: none; padding: 0 14px; font: 500 15px Manrope, sans-serif; color: #0B1F3A">
+          <a href="Verify.dc.html" style="height: 48px; padding: 0 18px; border-radius: 14px; background: #C8102E; color: #FFFFFF; display: flex; align-items: center; font-weight: 700; font-size: 15px">Найти</a>
+        </div>
+        <a href="Verify.dc.html" style="height: 48px; border-radius: 14px; border: 1px solid #3A4C68; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; font-size: 15px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="4" height="4"></rect><rect x="13" y="13" width="4" height="4"></rect></svg>
+          Сканировать QR сертификата
+        </a>
+      </div>
+    </div>
+
+    <div style="padding: 20px; display: flex; flex-direction: column; gap: 24px">
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px">Установили рекорд?</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #566275">13 шагов: описание, видео и фото, свидетели, оплата. Черновик сохраняется автоматически.</span>
+        </div>
+        <a href="Wizard.dc.html" style="height: 50px; border-radius: 14px; background: #0B1F3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">Подать заявку</a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17px">Недавно зарегистрированы</span>
+          <a href="Records.dc.html" style="font-size: 14px; font-weight: 600">Все</a>
+        </div>
+        <sc-for list="{{records}}" as="r" hint-placeholder-count="3">
+          <a href="Record.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; gap: 14px; align-items: center; color: #0B1F3A; box-shadow: 0 1px 2px rgba(11,31,58,0.06)">
+            <div style="width: 52px; height: 52px; border-radius: 14px; background: #EEF1F6; display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 13px; color: #0B1F3A; flex: 0 0 auto">{{r.cc}}</div>
+            <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto">
+              <span style="font-weight: 700; font-size: 15px; line-height: 1.3">{{r.title}}</span>
+              <span style="font-size: 13px; color: #566275">{{r.holder}} · {{r.result}}</span>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A96A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Основная навигация" style="flex: 0 0 auto; height: 76px; background: #FFFFFF; border-top: 1px solid #E3E7ED; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 8px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #C8102E; font-size: 11px; font-weight: 700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Главная</a>
+    <a href="Records.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #566275; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Реестр</a>
+    <a href="Verify.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #566275; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>Проверить</a>
+    <a href="Cabinet.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #566275; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Кабинет</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      records: [
+        { cc: 'KZ', title: 'Больше всего отжиманий за один час', holder: 'Айгерим Нурланова', result: '2 806 раз' },
+        { cc: 'NG', title: 'Самый длинный непрерывный барабанный марафон', holder: 'Chinedu Okafor', result: '122 ч 40 мин' },
+        { cc: 'UZ', title: 'Самый большой казан плова', holder: 'Ташкентский центр плова', result: '7 360 кг' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

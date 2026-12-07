@@ -1,0 +1,28 @@
+{
+  "name": "gbr",
+  "private": true,
+  "scripts": {
+    "db:reset": "supabase db reset",
+    "db:secrets": "scripts/local-secrets.sh",
+    "db:test": "supabase test db",
+    "db:lint": "supabase db lint --level warning",
+    "db:types": "supabase gen types typescript --local --schema public > shared/database.types.ts.tmp && mv shared/database.types.ts.tmp shared/database.types.ts && cp shared/database.types.ts supabase/functions/_shared/database.types.ts",
+    "brand:sync": "cp shared/brand.ts supabase/functions/_shared/brand.ts",
+    "fn:test": "deno test --allow-all --config supabase/functions/deno.json supabase/functions/",
+    "fn:check": "deno check --config supabase/functions/deno.json supabase/functions/**/*.ts",
+    "cert:keys": "deno run --config supabase/functions/deno.json scripts/gen-cert-keys.ts",
+    "fn:serve": "supabase functions serve --env-file supabase/functions/.env",
+    "demo:setup": "docker exec -i supabase_db_GBR psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/demo/01_demo_data.sql && docker exec -i supabase_db_GBR psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/demo/02_demo_flow.sql",
+    "demo:start": "mobile/scripts/write-env.sh && cd mobile && npx expo start --lan",
+    "web:env": "web/scripts/write-env.sh",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:test": "npm --prefix web test",
+    "scripts:test": "deno test --allow-all --no-lock --config supabase/functions/deno.json scripts/",
+    "irwr:certificates": "deno run --allow-all --config supabase/functions/deno.json scripts/irwr-certificates.ts",
+    "staging:bootstrap": "deno run --allow-all --config supabase/functions/deno.json scripts/staging-bootstrap.ts",
+    "staging:smoke": "deno run --allow-net --config supabase/functions/deno.json scripts/staging-smoke.ts",
+    "demo:staff": "deno run --allow-all --config supabase/functions/deno.json scripts/demo-staff.ts",
+    "demo:totp": "deno run --allow-read --config supabase/functions/deno.json scripts/totp.ts"
+  }
+}

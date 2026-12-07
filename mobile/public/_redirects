@@ -1,0 +1,4 @@
+# Cloudflare Pages: dynamic routes of the static web export (expo export --platform web).
+/record/:id /record/[recordId] 200
+/r/:id /r/[recordId] 200
+/staff/request/:id /staff/request/[id] 200
